@@ -1,4 +1,4 @@
-theme = "psiriroon_dark"
+theme = "psiriroon-light"
 
 [editor]
 editor-config = true
@@ -10,7 +10,7 @@ middle-click-paste = false
 
 scrolloff = 4
 scroll-lines = 3
-text-width = 100
+text-width = 101
 
 bufferline = "always"
 color-modes = true
@@ -29,22 +29,24 @@ auto-format = false
 idle-timeout = 250
 completion-timeout = 100
 
+auto-info = true
+
 default-line-ending = "lf"
 insert-final-newline = true
-trim-final-newlines = false
+trim-final-newlines = true
 trim-trailing-whitespace = true
 
 indent-heuristic = "hybrid"
-continue-comments = false
+continue-comments = true
 
 end-of-line-diagnostics = "disable"
 
 [editor.statusline]
-left = ["mode", "file-name", "read-only-indicator", "file-modification-indicator", "version-control"]
-center = []
-right = ["spinner", "diagnostics", "spacer", "separator", "position", "position-percentage", "spacer"]
+left = ["mode", "spinner", "file-name", "read-only-indicator", "file-modification-indicator", "version-control"]
+center = ["workspace-diagnostics", "separator", "diagnostics"]
+right = ["file-type", "file-encoding", "file-line-ending", "file-indent-style", "separator", "position", "separator", "spacer", "position-percentage", "total-line-numbers"]
 
-separator = ""
+separator = "|"
 
 mode.normal = "NORMAL"
 mode.insert = "INSERT"
@@ -109,11 +111,11 @@ enable = true
 max-wrap = 20
 max-indent-retain = 40
 wrap-indicator = "↪ "
-wrap-at-text-width = false
+wrap-at-text-width = true
 
 [editor.smart-tab]
-enable = true
-supersede-menu = true
+enable = false
+supersede-menu = false
 
 [editor.inline-diagnostics]
 cursor-line = "hint"
@@ -122,3 +124,11 @@ prefix-len = 2
 max-wrap = 20
 max-diagnostics = 10
 
+## KEYMAPS
+[keys.normal]
+# Print the current line's git blame information to the statusline.
+space.B = ":echo %sh{git blame -L %{cursor_line},+1 %{buffer_name}}"
+space.v = ":sh git diff -U0 -- %{buffer_name} | awk -v l=%{cursor_line} '/^@@/ { if (found) exit; match($0, /\\+[0-9]+(,[0-9]+)?/); s=substr($0,RSTART+1,RLENGTH-1); split(s,a,\",\"); start=a[1]; count=(a[2] ? a[2] : 1); end=start+count-1; found=(l>=start && l<=end); if (found) print; next } found { print }'"
+C-left = ":buffer-previous"
+C-right = ":buffer-next"
+C-down = ":buffer-close"

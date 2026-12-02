@@ -1,0 +1,14 @@
+{
+    "Include Guard": {
+        "prefix": ["include-guard", "#ifndef"],
+        "body": [
+            "#ifndef ${TM_FILENAME_BASE/(.*)/${1:/upcase}/}_H",
+            "#define ${TM_FILENAME_BASE/(.*)/${1:/upcase}/}_H",
+            "",
+            "$0",
+            "",
+            "#endif // ${TM_FILENAME_BASE/(.*)/${1:/upcase}/}_H"
+        ],
+        "description": "Include guard for C and C++ header files."
+    }
+}

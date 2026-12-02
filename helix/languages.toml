@@ -1,7 +1,40 @@
+# Language Servers
+[language-server.hx-lsp]
+command = "hx-lsp"
+
+[language-server.hx-lsp.config]
+markdown = false
+documentColor = true
+
 [language-server.perl-lsp]
 command = "perl-lsp"
 root-markers = ["cpanfile", "Makefile.PL", "Build.PL"]
 
+[language-server.clangd]
+command = "clangd"
+args = ["--background-index", "--clang-tidy"]
+config = {
+  InlayHints = {
+    "BlockEnd" = "true",
+    "Designators" = "false",
+    "Enabled" = "true",
+    "ParameterNames" = "true",
+    "DeducedTypes" = "true",
+    "DefaultArguments" = "true",
+    "TypeNameLimit" = "32"
+  },
+  Documentation = { "CommentFormat" = "Doxygen" }
+}
+required-root-patterns = [
+  ".clangd",
+  ".clang-tidy",
+  ".clang-format",
+  "compile_commands.json",
+  "compile_flags.txt",
+  ".git",
+]
+
+# Languages
 [[language]]
 name = "perl"
 language-id = "perl"
@@ -12,3 +45,15 @@ shebangs = ["sh", "bash", "perl"]
 roots = ["cpanfile", "Makefile.PL", "Build.PL", ".git"]
 auto-format = false
 language-servers = ["perl-lsp"]
+
+[[language]]
+name = "cpp"
+language-id = "cpp"
+scope = "source.cpp"
+injection-regex = "cpp"
+indent = { tab-width = 4, unit = "    " }
+file-types = ["c", "cpp", "h", "hpp"]
+roots = [".git"]
+rulers = [101]
+auto-format = false
+language-servers = ["clangd", "hx-lsp"]
